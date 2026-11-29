@@ -1,6 +1,6 @@
 from shell_command import get_device_ip
-from tg_api import send_message
+from tg_api import mass_message
 
 ip = get_device_ip()
 
-send_message(ip)
+mass_message(ip)
