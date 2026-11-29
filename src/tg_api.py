@@ -26,5 +26,5 @@ def send_message(chat_id:int, ip:int):
     return response
 
 def mass_message(ip):
-    for user in get_users():
+    for user in get_users()["users"]:
         send_message(user, ip)
