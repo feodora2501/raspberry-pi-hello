@@ -1,4 +1,5 @@
 import httpx
+import json
 
 from config import TOKEN
 
@@ -7,19 +8,12 @@ base_url=f"https://api.telegram.org/bot{token}"
 
 client = httpx.Client()
 
-def get_chat_id():
-    raw_response = client.get(
-        url=f"{base_url}/getUpdates"
-        )
+def get_users():
+    with open("src/users.json") as f:
+        data = json.load(f)
+        return data
 
-    response = raw_response.json()
-    chat_id = response["result"][0]["message"]["chat"]["id"]
-    
-    return chat_id
-
-
-def send_message(ip):
-    chat_id = get_chat_id()
+def send_message(chat_id:int, ip:int):
 
     response = client.post(
         url=f"{base_url}/sendMessage",
@@ -30,3 +24,7 @@ def send_message(ip):
     )
     
     return response
+
+def mass_message(ip):
+    for user in get_users():
+        send_message(user, ip)
